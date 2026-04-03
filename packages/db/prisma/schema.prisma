@@ -1,0 +1,376 @@
+// packages/db/prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Enumerations ────────────────────────────────────────────────────────────
+
+enum UserRole {
+  BORROWER
+  LOAN_OFFICER
+  ADMIN
+  SUPER_ADMIN
+}
+
+enum UserStatus {
+  PENDING_VERIFICATION
+  ACTIVE
+  SUSPENDED
+}
+
+enum LoanType {
+  MURABAHA
+  IJARA
+  CONVENTIONAL
+}
+
+enum ApplicationStatus {
+  DRAFT
+  SUBMITTED
+  UNDER_REVIEW
+  ADDITIONAL_DOCS_REQUIRED
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+enum LoanStatus {
+  PENDING_DISBURSEMENT
+  ACTIVE
+  PARTIALLY_PAID
+  FULLY_PAID
+  DEFAULTED
+  WRITTEN_OFF
+}
+
+enum InstallmentStatus {
+  PENDING
+  PAID
+  PARTIALLY_PAID
+  OVERDUE
+  WAIVED
+}
+
+enum PaymentMethod {
+  BANK_TRANSFER
+  CASH
+  CLIQ
+  MOBILE_WALLET
+  CHECK
+}
+
+enum DocumentType {
+  NATIONAL_ID
+  SALARY_CERTIFICATE
+  BANK_STATEMENT
+  BUSINESS_LICENSE
+  PROPERTY_DEED
+  OTHER
+}
+
+// ─── Users ────────────────────────────────────────────────────────────────────
+
+model User {
+  id                String     @id @default(cuid())
+  email             String     @unique
+  phone             String?    @unique
+  nationalId        String?    @unique
+  passwordHash      String
+  role              UserRole   @default(BORROWER)
+  status            UserStatus @default(PENDING_VERIFICATION)
+
+  nameAr            String
+  nameEn            String?
+  dateOfBirth       DateTime?
+  gender            String?
+  governorate       String?
+  address           String?
+
+  employmentStatus  String?
+  employerName      String?
+  monthlyIncome     Decimal?   @db.Decimal(12, 3)
+
+  preferredLanguage String     @default("ar")
+
+  createdAt         DateTime   @default(now())
+  updatedAt         DateTime   @updatedAt
+  emailVerifiedAt   DateTime?
+  lastLoginAt       DateTime?
+
+  applications      LoanApplication[]
+  loans             Loan[]              @relation("BorrowerLoans")
+  officerLoans      Loan[]              @relation("OfficerLoans")
+  payments          Payment[]
+  documents         Document[]
+  auditLogs         AuditLog[]
+  sessions          Session[]
+
+  @@index([email])
+  @@index([nationalId])
+  @@index([role, status])
+  @@map("users")
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+// ─── Loan Products ────────────────────────────────────────────────────────────
+
+model LoanProduct {
+  id                    String  @id @default(cuid())
+  code                  String  @unique
+  nameAr                String
+  nameEn                String
+  descriptionAr         String?
+  descriptionEn         String?
+  loanType              LoanType
+
+  minAmount             Decimal @db.Decimal(12, 3)
+  maxAmount             Decimal @db.Decimal(12, 3)
+  minTermMonths         Int
+  maxTermMonths         Int
+
+  profitRate            Decimal  @db.Decimal(6, 4)
+  annualInterestRate    Decimal? @db.Decimal(6, 4)
+
+  requiresAssetDetails  Boolean  @default(false)
+
+  processingFeeRate     Decimal  @db.Decimal(6, 4) @default(0)
+  earlyRepaymentPenalty Decimal  @db.Decimal(6, 4) @default(0)
+
+  isActive              Boolean  @default(true)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  applications          LoanApplication[]
+  loans                 Loan[]
+
+  @@map("loan_products")
+}
+
+// ─── Loan Applications ────────────────────────────────────────────────────────
+
+model LoanApplication {
+  id              String            @id @default(cuid())
+  applicationNo   String            @unique
+
+  borrowerId      String
+  borrower        User              @relation(fields: [borrowerId], references: [id])
+
+  productId       String
+  product         LoanProduct       @relation(fields: [productId], references: [id])
+
+  requestedAmount   Decimal         @db.Decimal(12, 3)
+  requestedTermMonths Int
+  purposeAr         String
+  purposeEn         String?
+
+  assetDescription  String?
+  assetCostPrice    Decimal?        @db.Decimal(12, 3)
+
+  employmentStatus  String?
+  monthlyIncome     Decimal?        @db.Decimal(12, 3)
+
+  status            ApplicationStatus @default(DRAFT)
+  submittedAt       DateTime?
+  reviewStartedAt   DateTime?
+  decidedAt         DateTime?
+
+  reviewedById      String?
+  reviewerNotes     String?
+  rejectionReason   String?
+
+  creditScore       Int?
+  debtToIncomeRatio Decimal?        @db.Decimal(5, 4)
+
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  documents         Document[]
+  loan              Loan?
+  statusHistory     ApplicationStatusHistory[]
+
+  @@index([borrowerId, status])
+  @@index([status, createdAt])
+  @@map("loan_applications")
+}
+
+model ApplicationStatusHistory {
+  id            String            @id @default(cuid())
+  applicationId String
+  application   LoanApplication   @relation(fields: [applicationId], references: [id])
+  fromStatus    ApplicationStatus?
+  toStatus      ApplicationStatus
+  changedById   String
+  notes         String?
+  createdAt     DateTime          @default(now())
+
+  @@map("application_status_history")
+}
+
+// ─── Loans ────────────────────────────────────────────────────────────────────
+
+model Loan {
+  id            String  @id @default(cuid())
+  loanNo        String  @unique
+
+  applicationId String  @unique
+  application   LoanApplication @relation(fields: [applicationId], references: [id])
+
+  borrowerId    String
+  borrower      User    @relation("BorrowerLoans", fields: [borrowerId], references: [id])
+
+  officerId     String?
+  officer       User?   @relation("OfficerLoans", fields: [officerId], references: [id])
+
+  productId     String
+  product       LoanProduct @relation(fields: [productId], references: [id])
+
+  principalAmount Decimal  @db.Decimal(12, 3)
+  termMonths      Int
+
+  profitAmount    Decimal  @db.Decimal(12, 3)
+  totalRepayable  Decimal  @db.Decimal(12, 3)
+
+  appliedRate     Decimal  @db.Decimal(6, 4)
+  processingFee   Decimal  @db.Decimal(12, 3) @default(0)
+
+  status          LoanStatus @default(PENDING_DISBURSEMENT)
+  disbursedAt     DateTime?
+  disbursementMethod PaymentMethod?
+  disbursementRef String?
+  maturityDate    DateTime?
+
+  totalPaid         Decimal @db.Decimal(12, 3) @default(0)
+  remainingBalance  Decimal @db.Decimal(12, 3)
+  overdueAmount     Decimal @db.Decimal(12, 3) @default(0)
+  overdueInstallments Int   @default(0)
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  repaymentSchedule RepaymentSchedule[]
+  payments          Payment[]
+
+  @@index([borrowerId, status])
+  @@index([status, maturityDate])
+  @@map("loans")
+}
+
+// ─── Repayment Schedule ───────────────────────────────────────────────────────
+
+model RepaymentSchedule {
+  id                String            @id @default(cuid())
+  loanId            String
+  loan              Loan              @relation(fields: [loanId], references: [id])
+
+  installmentNumber Int
+  dueDate           DateTime
+
+  principalAmount   Decimal           @db.Decimal(12, 3)
+  profitAmount      Decimal           @db.Decimal(12, 3)
+  totalDue          Decimal           @db.Decimal(12, 3)
+  balanceAfter      Decimal           @db.Decimal(12, 3)
+
+  status            InstallmentStatus @default(PENDING)
+  paidAmount        Decimal           @db.Decimal(12, 3) @default(0)
+  paidAt            DateTime?
+
+  latePaymentFee    Decimal           @db.Decimal(12, 3) @default(0)
+
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  payments          Payment[]
+
+  @@unique([loanId, installmentNumber])
+  @@index([loanId, dueDate, status])
+  @@map("repayment_schedule")
+}
+
+// ─── Payments ────────────────────────────────────────────────────────────────
+
+model Payment {
+  id            String   @id @default(cuid())
+  paymentRef    String   @unique
+
+  loanId        String
+  loan          Loan     @relation(fields: [loanId], references: [id])
+
+  installmentId String?
+  installment   RepaymentSchedule? @relation(fields: [installmentId], references: [id])
+
+  payerId       String
+  payer         User     @relation(fields: [payerId], references: [id])
+
+  amount        Decimal  @db.Decimal(12, 3)
+  method        PaymentMethod
+
+  transactionRef String?
+  bankName       String?
+  notes          String?
+  recordedById   String?
+
+  createdAt      DateTime @default(now())
+
+  @@index([loanId, createdAt])
+  @@map("payments")
+}
+
+// ─── Documents ───────────────────────────────────────────────────────────────
+
+model Document {
+  id            String    @id @default(cuid())
+  applicationId String?
+  application   LoanApplication? @relation(fields: [applicationId], references: [id])
+
+  uploadedById  String
+  uploadedBy    User      @relation(fields: [uploadedById], references: [id])
+
+  type          DocumentType
+  fileName      String
+  fileSize      Int
+  mimeType      String
+  storageKey    String
+  storageUrl    String?
+
+  isVerified    Boolean   @default(false)
+  verifiedById  String?
+  verifiedAt    DateTime?
+
+  createdAt     DateTime  @default(now())
+
+  @@map("documents")
+}
+
+// ─── Audit Log ───────────────────────────────────────────────────────────────
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id])
+  action      String
+  entityType  String
+  entityId    String
+  metadata    Json?
+  ipAddress   String?
+  createdAt   DateTime @default(now())
+
+  @@index([entityType, entityId])
+  @@index([userId, createdAt])
+  @@map("audit_logs")
+}

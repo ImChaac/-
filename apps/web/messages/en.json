@@ -1,0 +1,126 @@
+{
+  "app": {
+    "name": "Hawsh",
+    "tagline": "Accessible financing for everyone"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "apply": "Apply",
+    "applications": "My Applications",
+    "loans": "My Loans",
+    "profile": "Profile",
+    "logout": "Sign Out",
+    "login": "Sign In",
+    "register": "Create Account"
+  },
+  "admin": {
+    "dashboard": "Admin Dashboard",
+    "applications": "Applications",
+    "loans": "Loans",
+    "repayments": "Payments",
+    "users": "Users",
+    "products": "Products",
+    "reports": "Reports"
+  },
+  "loan": {
+    "apply": "Apply for Financing",
+    "amount": "Requested Amount",
+    "term": "Financing Term",
+    "purpose": "Purpose of Financing",
+    "profitRate": "Profit Margin",
+    "interestRate": "Interest Rate",
+    "monthlyInstallment": "Monthly Installment",
+    "totalRepayable": "Total Repayable",
+    "principalAmount": "Principal Amount",
+    "profitAmount": "Profit Amount",
+    "status": "Status",
+    "type": {
+      "MURABAHA": "Murabaha",
+      "IJARA": "Ijara",
+      "CONVENTIONAL": "Conventional"
+    },
+    "applicationStatus": {
+      "DRAFT": "Draft",
+      "SUBMITTED": "Submitted",
+      "UNDER_REVIEW": "Under Review",
+      "ADDITIONAL_DOCS_REQUIRED": "Additional Documents Required",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected",
+      "CANCELLED": "Cancelled"
+    },
+    "loanStatus": {
+      "PENDING_DISBURSEMENT": "Pending Disbursement",
+      "ACTIVE": "Active",
+      "PARTIALLY_PAID": "Partially Paid",
+      "FULLY_PAID": "Fully Paid",
+      "DEFAULTED": "Defaulted",
+      "WRITTEN_OFF": "Written Off"
+    },
+    "installmentStatus": {
+      "PENDING": "Upcoming",
+      "PAID": "Paid",
+      "PARTIALLY_PAID": "Partially Paid",
+      "OVERDUE": "Overdue",
+      "WAIVED": "Waived"
+    }
+  },
+  "payment": {
+    "method": {
+      "BANK_TRANSFER": "Bank Transfer",
+      "CASH": "Cash",
+      "CLIQ": "CliQ",
+      "MOBILE_WALLET": "Mobile Wallet",
+      "CHECK": "Check"
+    },
+    "recordPayment": "Record Payment",
+    "amount": "Payment Amount",
+    "reference": "Reference",
+    "date": "Payment Date"
+  },
+  "auth": {
+    "email": "Email Address",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "nameAr": "Full Name (Arabic)",
+    "nameEn": "Full Name (English)",
+    "phone": "Phone Number",
+    "nationalId": "National ID",
+    "signIn": "Sign In",
+    "signUp": "Create Account",
+    "forgotPassword": "Forgot password?",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?"
+  },
+  "common": {
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "submit": "Submit",
+    "back": "Back",
+    "next": "Next",
+    "edit": "Edit",
+    "delete": "Delete",
+    "approve": "Approve",
+    "reject": "Reject",
+    "view": "View",
+    "search": "Search",
+    "filter": "Filter",
+    "export": "Export",
+    "yes": "Yes",
+    "no": "No",
+    "currency": "JOD",
+    "months": "months",
+    "month": "month",
+    "dueDate": "Due Date",
+    "createdAt": "Created At",
+    "actions": "Actions",
+    "noData": "No data available"
+  },
+  "errors": {
+    "required": "This field is required",
+    "invalidEmail": "Invalid email address",
+    "passwordMismatch": "Passwords do not match",
+    "serverError": "An error occurred, please try again",
+    "unauthorized": "You are not authorized to access this"
+  }
+}

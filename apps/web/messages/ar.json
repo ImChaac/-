@@ -1,0 +1,126 @@
+{
+  "app": {
+    "name": "حوش",
+    "tagline": "تمويل ميسّر للجميع"
+  },
+  "nav": {
+    "dashboard": "لوحة التحكم",
+    "apply": "تقدّم بطلب",
+    "applications": "طلباتي",
+    "loans": "قروضي",
+    "profile": "ملفي الشخصي",
+    "logout": "تسجيل الخروج",
+    "login": "تسجيل الدخول",
+    "register": "إنشاء حساب"
+  },
+  "admin": {
+    "dashboard": "لوحة الإدارة",
+    "applications": "الطلبات",
+    "loans": "القروض",
+    "repayments": "المدفوعات",
+    "users": "المستخدمون",
+    "products": "المنتجات",
+    "reports": "التقارير"
+  },
+  "loan": {
+    "apply": "تقدّم بطلب تمويل",
+    "amount": "المبلغ المطلوب",
+    "term": "مدة التمويل",
+    "purpose": "الغرض من التمويل",
+    "profitRate": "هامش الربح",
+    "interestRate": "معدل الفائدة",
+    "monthlyInstallment": "القسط الشهري",
+    "totalRepayable": "إجمالي المبلغ المستحق",
+    "principalAmount": "المبلغ الأصلي",
+    "profitAmount": "مبلغ الربح",
+    "status": "الحالة",
+    "type": {
+      "MURABAHA": "مرابحة",
+      "IJARA": "إجارة",
+      "CONVENTIONAL": "تقليدي"
+    },
+    "applicationStatus": {
+      "DRAFT": "مسودة",
+      "SUBMITTED": "مقدّمة",
+      "UNDER_REVIEW": "قيد المراجعة",
+      "ADDITIONAL_DOCS_REQUIRED": "مستندات إضافية مطلوبة",
+      "APPROVED": "مقبولة",
+      "REJECTED": "مرفوضة",
+      "CANCELLED": "ملغاة"
+    },
+    "loanStatus": {
+      "PENDING_DISBURSEMENT": "في انتظار الصرف",
+      "ACTIVE": "نشط",
+      "PARTIALLY_PAID": "مسدَّد جزئياً",
+      "FULLY_PAID": "مسدَّد بالكامل",
+      "DEFAULTED": "متعثر",
+      "WRITTEN_OFF": "مشطوب"
+    },
+    "installmentStatus": {
+      "PENDING": "قادم",
+      "PAID": "مسدَّد",
+      "PARTIALLY_PAID": "مسدَّد جزئياً",
+      "OVERDUE": "متأخر",
+      "WAIVED": "معفى منه"
+    }
+  },
+  "payment": {
+    "method": {
+      "BANK_TRANSFER": "تحويل بنكي",
+      "CASH": "نقداً",
+      "CLIQ": "كليك",
+      "MOBILE_WALLET": "محفظة إلكترونية",
+      "CHECK": "شيك"
+    },
+    "recordPayment": "تسجيل دفعة",
+    "amount": "مبلغ الدفعة",
+    "reference": "المرجع",
+    "date": "تاريخ الدفع"
+  },
+  "auth": {
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "confirmPassword": "تأكيد كلمة المرور",
+    "nameAr": "الاسم الكامل بالعربية",
+    "nameEn": "الاسم الكامل بالإنجليزية",
+    "phone": "رقم الهاتف",
+    "nationalId": "الرقم الوطني",
+    "signIn": "تسجيل الدخول",
+    "signUp": "إنشاء حساب",
+    "forgotPassword": "نسيت كلمة المرور؟",
+    "noAccount": "ليس لديك حساب؟",
+    "hasAccount": "لديك حساب بالفعل؟"
+  },
+  "common": {
+    "loading": "جارٍ التحميل...",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "submit": "إرسال",
+    "back": "رجوع",
+    "next": "التالي",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "approve": "قبول",
+    "reject": "رفض",
+    "view": "عرض",
+    "search": "بحث",
+    "filter": "تصفية",
+    "export": "تصدير",
+    "yes": "نعم",
+    "no": "لا",
+    "currency": "د.أ",
+    "months": "أشهر",
+    "month": "شهر",
+    "dueDate": "تاريخ الاستحقاق",
+    "createdAt": "تاريخ الإنشاء",
+    "actions": "الإجراءات",
+    "noData": "لا توجد بيانات"
+  },
+  "errors": {
+    "required": "هذا الحقل مطلوب",
+    "invalidEmail": "البريد الإلكتروني غير صحيح",
+    "passwordMismatch": "كلمتا المرور غير متطابقتين",
+    "serverError": "حدث خطأ، يرجى المحاولة مرة أخرى",
+    "unauthorized": "غير مصرح لك بالوصول"
+  }
+}

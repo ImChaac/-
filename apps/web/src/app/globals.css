@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --primary: 199 89% 35%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 39 100% 50%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --border: 214.3 31.8% 91.4%;
+    --radius: 0.5rem;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'IBM Plex Arabic', 'Segoe UI', system-ui, sans-serif;
+  }
+
+  /* Arabic font stack */
+  [lang='ar'],
+  [dir='rtl'] {
+    font-family: 'IBM Plex Arabic', 'Noto Sans Arabic', 'Segoe UI', system-ui, sans-serif;
+  }
+}
